@@ -1,5 +1,11 @@
-### Criar um produto
-POST http://localhost:3000/products
+@baseUrl = http://localhost:3000
+
+########################################
+# Produtos
+########################################
+
+### Criar um produto (201)
+POST {{baseUrl}}/products
 Content-Type: application/json
 
 {
@@ -7,3 +13,97 @@ Content-Type: application/json
     "name": "Arroz Tio João 1kg"
 }
 
+### Criar produto já existente (400 - Product already exists)
+POST {{baseUrl}}/products
+Content-Type: application/json
+
+{
+    "barcode": "23235235235",
+    "name": "Arroz Tio João 1kg"
+}
+
+### Criar produto sem nome (400 - Name is required)
+POST {{baseUrl}}/products
+Content-Type: application/json
+
+{
+    "barcode": "99999999999"
+}
+
+########################################
+# Entrada de produto (ProductInput)
+# Rode antes o "Criar um produto" para o barcode existir.
+########################################
+
+### Registrar entrada de produto (201)
+POST {{baseUrl}}/product-inputs
+Content-Type: application/json
+
+{
+    "barcode": "23235235235",
+    "dateOrder": "2026-12-01",
+    "quantity": 10
+}
+
+### Produto inexistente (400 - Product not found)
+POST {{baseUrl}}/product-inputs
+Content-Type: application/json
+
+{
+    "barcode": "00000000000",
+    "dateOrder": "2026-12-01",
+    "quantity": 10
+}
+
+### Quantidade zero (400 - Quantity must be a positive integer)
+POST {{baseUrl}}/product-inputs
+Content-Type: application/json
+
+{
+    "barcode": "23235235235",
+    "dateOrder": "2026-12-01",
+    "quantity": 0
+}
+
+### Quantidade negativa (400 - Quantity must be a positive integer)
+POST {{baseUrl}}/product-inputs
+Content-Type: application/json
+
+{
+    "barcode": "23235235235",
+    "dateOrder": "2026-12-01",
+    "quantity": -5
+}
+
+### Quantidade decimal (400 - Quantity must be a positive integer)
+POST {{baseUrl}}/product-inputs
+Content-Type: application/json
+
+{
+    "barcode": "23235235235",
+    "dateOrder": "2026-12-01",
+    "quantity": 2.5
+}
+
+### Data do pedido inválida (400 - Order date is invalid)
+POST {{baseUrl}}/product-inputs
+Content-Type: application/json
+
+{
+    "barcode": "23235235235",
+    "dateOrder": "data-invalida",
+    "quantity": 10
+}
+
+### Data do pedido no futuro (400 - Input date cannot be before order date)
+POST {{baseUrl}}/product-inputs
+Content-Type: application/json
+
+{
+    "barcode": "23235235235",
+    "dateOrder": "2099-01-01",
+    "quantity": 10
+}
+
+### Sem corpo na requisição (400 - Request body is required)
+POST {{baseUrl}}/product-inputs

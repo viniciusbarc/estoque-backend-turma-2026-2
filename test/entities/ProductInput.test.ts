@@ -1,5 +1,5 @@
-import { Product } from '../../src/entities/Product';
-import { ProductInput } from '../../src/entities/ProductInput';
+import { Product } from '../../src/domain/entities/Product';
+import { ProductInput } from '../../src/domain/entities/ProductInput';
 
 describe('ProductInput entity', () => {
     const product = Product.rebuild('1234567890123', 'Coca-Cola 2L', 0);

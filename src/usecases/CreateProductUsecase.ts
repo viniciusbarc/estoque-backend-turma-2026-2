@@ -1,4 +1,4 @@
-import { Product } from "../entities/Product";
+import { Product } from "../domain/entities/Product";
 import { InfrastructureError } from "../InfrastructureError";
 import type { ProductRepository, ProductRepositoryInterface } from "../repositories/ProductRepository";
 

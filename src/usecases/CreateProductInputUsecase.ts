@@ -1,5 +1,5 @@
-import { Product } from "../entities/Product";
-import { ProductInput } from "../entities/ProductInput";
+import { Product } from "../domain/entities/Product";
+import { ProductInput } from "../domain/entities/ProductInput";
 import { InfrastructureError } from "../InfrastructureError";
 import type { ProductInputRepositoryInterface } from "../repositories/ProductInputRepository";
 import type { ProductRepositoryInterface } from "../repositories/ProductRepository";
@@ -12,7 +12,15 @@ export interface CreateProductInputUsecaseOutput {
     quantityInStock: number;
 }
 
-export class CreateProductInputUsecase {
+export interface CreateProductInputUsecaseInterface {
+    execute(
+        barcode: string,
+        dateOrder: Date,
+        quantity: number
+    ): CreateProductInputUsecaseOutput | Error;
+}
+
+export class CreateProductInputUsecase implements CreateProductInputUsecaseInterface {
 
     private productRepository: ProductRepositoryInterface;
     private productInputRepository: ProductInputRepositoryInterface;

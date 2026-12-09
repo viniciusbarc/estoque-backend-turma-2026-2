@@ -1,4 +1,4 @@
-import { Product } from '../../src/domain/entities/Product';
+import { Product } from '../../../../src/domain/entities/Product';
 
 describe('Product entity', () => {
     test('should create a product with valid properties', () => {

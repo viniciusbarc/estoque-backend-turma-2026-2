@@ -1,4 +1,4 @@
-import { averageLeadTime, type LeadTimeProvider } from '../../../src/domain/services/averageLeadTime';
+import { averageLeadTime, type LeadTimeProvider } from '../../../../src/domain/services/averageLeadTime';
 
 describe('averageLeadTime', () => {
     test('Deve retornar a média do tempo de lead', () => {
@@ -8,7 +8,7 @@ describe('averageLeadTime', () => {
             { leadTime: () => 1 },
         ];
 
-        expect(averageLeadTime(inputs)).toBeCloseTo(8 / 3);
+        expect(averageLeadTime(inputs)).toBeCloseTo(2.66666);
     });
 
     test('Deve retornar o tempo de lead quando há apenas uma entrada', () => {

@@ -1,6 +1,6 @@
-import { CreateProductController } from "../../src/controllers/CreateProductController";
-import { InfrastructureError } from "../../src/InfrastructureError";
-import type { CreateProductUsecaseInterface, CreateProductUsecaseOutput } from "../../src/usecases/CreateProductUsecase";
+import { CreateProductController } from "../../../src/controllers/CreateProductController";
+import { InfrastructureError } from "../../../src/InfrastructureError";
+import type { CreateProductUsecaseInterface, CreateProductUsecaseOutput } from "../../../src/usecases/CreateProductUsecase";
 
 describe('CreateProductController tests', () => {
 

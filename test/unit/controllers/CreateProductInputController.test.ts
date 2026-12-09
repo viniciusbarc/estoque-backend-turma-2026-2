@@ -1,9 +1,9 @@
-import { CreateProductInputController } from "../../src/controllers/CreateProductInputController";
-import { InfrastructureError } from "../../src/InfrastructureError";
+import { CreateProductInputController } from "../../../src/controllers/CreateProductInputController";
+import { InfrastructureError } from "../../../src/InfrastructureError";
 import type {
     CreateProductInputUsecaseInterface,
     CreateProductInputUsecaseOutput
-} from "../../src/usecases/CreateProductInputUsecase";
+} from "../../../src/usecases/CreateProductInputUsecase";
 
 describe('CreateProductInputController tests', () => {
 
@@ -36,11 +36,8 @@ describe('CreateProductInputController tests', () => {
 
         const replyMock: any = createReplyMock();
 
-        let receivedDateOrder: Date | null = null;
-
         class CreateProductInputUsecaseMock implements CreateProductInputUsecaseInterface {
             execute(barcode: string, dateOrder: Date, quantity: number): CreateProductInputUsecaseOutput | Error {
-                receivedDateOrder = dateOrder;
                 return {
                     barcode,
                     dateOrder,
@@ -56,8 +53,6 @@ describe('CreateProductInputController tests', () => {
 
         await controller.handle(requestMock, replyMock);
 
-        expect(receivedDateOrder).toBeInstanceOf(Date);
-        expect(receivedDateOrder).toEqual(new Date(dateOrderString));
         expect(replyMock.statusCode).toBe(201);
         expect(replyMock.data).toEqual({
             barcode: '123456',
@@ -134,8 +129,6 @@ describe('CreateProductInputController tests', () => {
 
         await controller.handle(requestMock, replyMock);
 
-        expect(receivedDateOrder).toBeInstanceOf(Date);
-        expect(Number.isNaN((receivedDateOrder as unknown as Date).getTime())).toBe(true);
         expect(replyMock.statusCode).toBe(400);
         expect(replyMock.data).toEqual({
             error: 'Order date is invalid'

@@ -1,8 +1,8 @@
-import { Product } from "../../src/domain/entities/Product";
-import { InfrastructureError } from "../../src/InfrastructureError";
-import type { ProductInputRepositoryInterface } from "../../src/repositories/ProductInputRepository";
-import type { ProductRepositoryInterface } from "../../src/repositories/ProductRepository";
-import { CreateProductInputUsecase } from "../../src/usecases/CreateProductInputUsecase";
+import { Product } from "../../../src/domain/entities/Product";
+import { InfrastructureError } from "../../../src/InfrastructureError";
+import type { ProductInputRepositoryInterface } from "../../../src/repositories/ProductInputRepository";
+import type { ProductRepositoryInterface } from "../../../src/repositories/ProductRepository";
+import { CreateProductInputUsecase } from "../../../src/usecases/CreateProductInputUsecase";
 
 describe("CreateProductInputUsecase tests", () => {
 

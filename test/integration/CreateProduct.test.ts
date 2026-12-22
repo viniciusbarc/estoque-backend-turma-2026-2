@@ -1,5 +1,6 @@
 import { CreateProductController } from "../../src/controllers/CreateProductController";
 import { Product } from "../../src/domain/entities/Product";
+import { InfrastructureError } from "../../src/InfrastructureError";
 import { ProductRepository } from "../../src/repositories/ProductRepository";
 import { SqliteConnection } from "../../src/repositories/SqliteConnection";
 import { CreateProductUsecase } from "../../src/usecases/CreateProductUsecase";
@@ -85,6 +86,17 @@ describe("CreateProduct integration tests", () => {
 
         expect(replyMock.statusCode).toBe(400);
         expect(replyMock.data.error).toBe("Product already exists");
+
+    });
+
+    test("should return InfrastructureError when the create fails", async () => {
+
+        const product = Product.rebuild("123456", "Coca Cola 2L", 0);
+        sqliteConnection.getDatabase().close();
+        const result = productRepository.create(product);
+
+        expect(result).toBeInstanceOf(InfrastructureError);
+        expect(result).toHaveProperty("message", "Database error");
 
     });
 

@@ -79,42 +79,39 @@ describe("CreateProductInput integration tests", () => {
     }
 
 
-    describe("Happy Path", () => {
+    test("should create a product input successfully", async () => {
 
-        test("should create a product input successfully", async () => {
+        await controller.handle(requestMock, replyMock);
 
-            await controller.handle(requestMock, replyMock);
+        expect(replyMock.statusCode).toBe(201);
 
-            expect(replyMock.statusCode).toBe(201);
-
-            expect(replyMock.data).toEqual({
-                barcode: "123456",
-                dateOrder: new Date("2026-01-01T12:00:00Z"),
-                dateInput: expect.any(Date),
-                quantity: 5,
-                quantityInStock: 15
-            });
-
-            const product = database.prepare(`
-                SELECT quantity_in_stock
-                FROM products WHERE barcode = ?
-            `).get("123456");
-
-            expect(product).toEqual({
-                quantity_in_stock: 15
-            });
-
-            const input = database.prepare(`
-                SELECT barcode, quantity, order_date
-                FROM product_input
-            `).all();
-
-            expect(input).toEqual([{
-                barcode: "123456",
-                quantity: 5,
-                order_date: "2026-01-01T12:00:00.000Z"
-            }]);
+        expect(replyMock.data).toEqual({
+            barcode: "123456",
+            dateOrder: new Date("2026-01-01T12:00:00Z"),
+            dateInput: expect.any(Date),
+            quantity: 5,
+            quantityInStock: 15
         });
+
+        const product = database.prepare(`
+            SELECT quantity_in_stock
+            FROM products WHERE barcode = ?
+        `).get("123456");
+
+        expect(product).toEqual({
+            quantity_in_stock: 15
+        });
+
+        const input = database.prepare(`
+            SELECT barcode, quantity, order_date
+            FROM product_input
+        `).all();
+
+        expect(input).toEqual([{
+            barcode: "123456",
+            quantity: 5,
+            order_date: "2026-01-01T12:00:00.000Z"
+        }]);
     });
 
     // CAMINHOS DE ERRO
